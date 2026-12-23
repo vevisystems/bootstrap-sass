@@ -13,8 +13,7 @@ Enjoy.
 In your Gemfile:
 
 ```ruby
-gem 'sass-rails', '=> 3.2'
-gem 'bootstrap-sass', '~> 2.3.2.2'
+gem 'bootstrap-sass', git: 'https://github.com/vevisystems/bootstrap-sass.git', tag: 'v2.3.2.2v6'
 ```
 
 `bundle install` and restart your server to make the files available.
@@ -47,44 +46,6 @@ You can also load individual modules, provided you sort out any related dependen
 ```
 
 Simples.
-
-### Compass
-
-`bootstrap-sass` 2.0 now comes with support for Compass, meaning projects that don't use Rails can get in on the fun Bootstrap web.
-
-#### New project
-
-Install the gem and create a new project using the gem.
-
-```console
-gem install bootstrap-sass
-compass create compass-test -r bootstrap-sass --using bootstrap
-```
-
-This will sort a few things out:
-
-* You'll get a starting `styles.scss` ready for your alterations
-* You'll get a compiled stylesheet compiled & ready to drop into your application
-* We'll also copy the Bootstrap javascripts & images into their respective folders for you, absolutely free of charge! How cool is that?
-
-#### Existing project
-
-Install the gem, add the require statement to the top of your configuration file, and install the extension.
-
-```console
-gem install bootstrap-sass
-```
-
-```ruby
-# In config.rb
-require 'bootstrap-sass'
-```
-
-```console
-compass install bootstrap
-```
-
-You'll get the same benefits as those starting from scratch. Radical.
 
 ## Configuration
 Need to configure a variable or two? Simply define the value of the variable you want to change *before* importing Bootstrap. Sass will respect your existing definition rather than overwriting it with the Bootstrap defaults. A list of customisable variables can be found in the [Bootstrap documentation](http://twbs.github.io/bootstrap/customize/#variables).

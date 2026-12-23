@@ -7,13 +7,11 @@ end
 
 desc 'Dumps output to a CSS file for testing'
 task :debug do
-  require 'sass'
-  require './lib/bootstrap-sass/compass_functions'
-  require './lib/bootstrap-sass/sass_functions'
+  require 'sass-embedded'
   path = './vendor/assets/stylesheets'
   %w(bootstrap bootstrap-responsive).each do |file|
-    engine = Sass::Engine.for_file("#{path}/#{file}.scss", syntax: :scss, load_paths: [path])
-    File.open("./#{file}.css", 'w') { |f| f.write(engine.render) }
+    css = Sass.compile("#{path}/#{file}.scss", load_paths: [path]).css
+    File.write("./#{file}.css", css)
   end
 end
 

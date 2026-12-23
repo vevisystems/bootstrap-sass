@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.2.2v6
+
+* Require Dart Sass (`dartsass-sprockets`) instead of Ruby Sass and `sass-rails`
+* Drop Compass support
+
 ## 2.3.2.2
 
 * Allow sass-rails `>= 3.2` - *Thomas McDonald*
